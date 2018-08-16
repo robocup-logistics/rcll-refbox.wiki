@@ -19,4 +19,4 @@ This page is used to host documentation for the refbox.
 
 ## Communicating with the RCLL refbox
 
-* [[From Java (protobuf_comm_java)|Java]]: Communicate with the RCLL refbox via Java.
+* [[protobuf_comm_java|Java]]: Communicate with the RCLL refbox via Java.
