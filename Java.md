@@ -12,7 +12,7 @@ This tutorial explains how to import the library into Eclipse. You can
 do this in two different ways, either add the compiled jar file to the
 Build Path of your project or import the source code as a new project.
 If you import the source code, you also have access to the examples used
-in the [[Usage|#Usage]] tutorial. Both possibilities are explained
+in the [[Usage|Java#Usage]] tutorial. Both possibilities are explained
 in detail below.
 
 ### Import the jar
@@ -39,7 +39,7 @@ Extend your project in the hierarchy tree, find the jars and click ok.
 [[images/JavaScreenshot2.png]]
 
 After closing the Properties window, you are ready to use the
-protobuf\_comm library as explained in the [[Usage|#Usage]] tutorial.
+protobuf\_comm library as explained in the [[Usage|Java#Usage]] tutorial.
 
 Alternatively, after copying the libs into your project's folder, extend
 you project in the Package Explorer, right-click on the jars and select
@@ -75,7 +75,7 @@ that the project is selected in the Projects list and click Finish. Now
 you should see the project in the Package Explorer.
 
 In the org.robocup\_logistics.llsf\_example package you can find the two
-example classes used in the [[Usage|#Usage]] tutorial. Read the
+example classes used in the [[Usage|Java#Usage]] tutorial. Read the
 tutorial for further instructions on using the library.
 
-# Usage
+## Usage
