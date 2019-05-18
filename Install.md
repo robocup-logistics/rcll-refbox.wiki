@@ -17,24 +17,22 @@ version numbers are the minimum version required and that we tested.
 Before posting any issues please make sure you meet these
 requirements.
 
-* [libmodbus](http://libmodbus.org/) 3.0.3:
+* [libmodbus](http://libmodbus.org/):
   Required to communicate with the
   [SPS](http://de.wikipedia.org/wiki/Speicherprogrammierbare_Steuerung)/
   [PLC](http://en.wikipedia.org/wiki/Programmable_logic_controller) that
   controls the machine signal lights and reads and writes the pucks' RFID chips.
-* [CLIPS](http://clipsrules.sourceforge.net/) 6.30:
+* [CLIPS](http://clipsrules.sourceforge.net/):
   CLIPS ([CLIPS at Wikipedia](http://en.wikipedia.org/wiki/CLIPS)) is a rule-based production system. It is used to implement the core of the referee box - the knowledge base, game rules and flow control.
-* [clipsmm](http://sourceforge.net/projects/clipsmm/) 0.3.2:
+* [clipsmm](http://sourceforge.net/projects/clipsmm/):
   C++ bindings for CLIPS.
 * [protobuf](http://code.google.com/p/protobuf/):
   Used for network communication message structure definition. All communication
   from and to the refbox uses a simple network protocol with protobuf messages.
-* [Boost](http://www.boost.org/) 1.46 (1.48 or higher strongly recommended):
+* [Boost](http://www.boost.org/):
   Boost is a library used in particular for internal signaling using
   [Boost Signals2](http://www.boost.org/libs/signals2/) and asynchronous I/O
-  using [Boost Asio](http://www.boost.org/libs/asio). Versions older than 1.48
-  lack certain critical features, for example system signal handling that makes
-  the refbox uninterruptible once started. So we strongly suggest using a recent version of Boost.
+  using [Boost Asio](http://www.boost.org/libs/asio).
 * [yaml-cpp](http://code.google.com/p/yaml-cpp/):
   Library used to read the configuration file.
 * [Gtkmm](http://www.gtkmm.org):
