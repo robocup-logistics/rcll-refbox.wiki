@@ -54,13 +54,11 @@ compatibility for Fedora is optimal. You can easily install all
 prerequisites using the following commands:
 
 ```
-$ sudo yum groupinstall "Development Tools"
-$ sudo yum groupinstall "Development Libraries"
-$ sudo yum install gcc-c++ libmodbus-devel clips-devel clipsmm-devel \
-                   protobuf-compiler protobuf-devel boost-devel \
-                   glibmm24-devel gtkmm30-devel \
-                   ncurses-devel yaml-cpp-devel \
-                   mongodb-devel mongodb-server webkitgtk3-devel
+$ sudo dnf install \
+    avahi-devel  boost-devel  clips-devel  clipsmm-devel  gcc-c++ \
+    gecode-devel  git  glibmm24-devel  gtkmm30-devel libmodbus-devel \
+    mongodb-devel ncurses-devel  openssh-clients openssl-devel \
+    protobuf-compiler protobuf-devel which yaml-cpp-devel
 ```
 
 All the packages are
@@ -80,15 +78,14 @@ $ sudo apt-get update
 Afterwards you can install the
 prerequisites with the following command:
 ```
-sudo apt-get install libmodbus-dev libclips-dev clips libclipsmm-dev \
-                     protobuf-compiler libprotobuf-dev libprotoc-dev \
-                     boost1.54-all-dev libmodbus-dev \
-                     libglibmm-2.4-dev libgtkmm-3.0-dev \
-                     libncursesw5-dev libyaml-cpp-dev libavahi-client-dev git \
-                     libssl-dev
+sudo apt-get install
+    libboost-all-dev clips git libavahi-client-dev libclips-dev \
+    libclipsmm-dev libgecode-dev libglibmm-2.4-dev libgtkmm-3.0-dev \
+    libmodbus-dev libmodbus-dev libmongoclient-dev libncurses5-dev \
+    libncursesw5-dev libprotobuf-dev libprotoc-dev libssl-dev libyaml-cpp-dev \
+    protobuf-compiler
 ```
-Again note that version 2.4
-of glibmm is correct.
+Again note that version 2.4 of glibmm is correct.
 
 ## Downloading and Compiling the refbox
 
