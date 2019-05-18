@@ -1,14 +1,14 @@
 # Installing the RCLL Referee Box
 
-The [RCLL Referee Box (refbox)](http://www.robocup-logistics.org/refbox)
-has been developed on [Fedora Linux](http://www.fedoraproject.org) 22.
-It was also tested on [Ubuntu](http://www.ubuntu.com) 14.04. It will
-work on both systems, but only Fedora comes with all prerequisites
-out-of-the-box and we recommend it for development and running the
-refbox. In principal, it should work on any Linux or Unix system that
-can provide for the required libraries. We would welcome any success
-reports and instructions to add to this page, but we cannot provide
-support in these cases.
+The [RCLL Referee Box (refbox)](http://www.robocup-logistics.org/refbox) is
+developed on [Fedora Linux](http://www.fedoraproject.org).  We also aim to
+support the latest [Ubuntu](http://www.ubuntu.com)
+[LTS Release](https://wiki.ubuntu.com/Releases).  It will work on both systems,
+but only Fedora comes with all prerequisites out-of-the-box and we recommend it
+for development and running the refbox. In principal, it should work on any
+Linux or Unix system that can provide for the required libraries. We would
+welcome any success reports and instructions to add to this page, but we cannot
+provide support in these cases.
 
 ## Prerequisites
 
