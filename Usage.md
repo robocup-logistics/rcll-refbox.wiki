@@ -82,6 +82,23 @@ indicating that the refbox environment is being created.
 The refbox is now waiting for the start signal from one of the
 controllers.
 
+### Docker
+If you run the refbox from a container, run:
+
+    $ docker run --rm --net=host robocuplogistics/rcll-refbox
+
+The `--net=host` is necessary as the refbox is supposed to communicate with the robots through its public IP address, with `--net=host` we use the host's network stack instead of creating a separate Docker bridge network.
+
+If you want to run a custom config, mount the config into the container with `-v`:
+
+    $ docker run --rm --net=host -v /absolute/path/to/config:/etc/rcll-refbox/config.yml robocuplogistics/rcll-refbox
+
+e.g.,
+
+    $ docker run --rm --net=host -v $(realpath ./config.yml):/etc/rcll-refbox/config.yml robocuplogistics/rcll-refbox
+
+to use the local `./config.yml`.
+
 ## Using the shell
 
 The shell is started with the command `bin/rcll-refbox-shell`. You can
@@ -91,4 +108,9 @@ the shell will automatically connect to the configured refbox host and
 port. The shell will try to reconnect automatically whenever the
 connection to the refbox is lost.
 
-This needs an update for the recent version.
+### Docker
+To run the shell in a container, run:
+
+    $ docker run --rm --net=host -ti -e TERM robocuplogistics/rcll-refbox llsf-refbox-shell
+
+The additional arguments `-ti` are necessary to run the shell in an interactive terminal. Additionally, `-e TERM` passes the `TERM` environment variable to the container. This is necessary to have the correct terminal colors in the shell.
