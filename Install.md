@@ -109,6 +109,7 @@ $ sudo apt-get install libmbedtls-dev cmake
 ```
 
 Then, clone the repository and build and install freeopcua:
+```
 $ git clone https://github.com/FreeOpcUa/freeopcua.git
 $ cd freeopcua
 $ mkdir -p build
