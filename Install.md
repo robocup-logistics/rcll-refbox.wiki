@@ -13,7 +13,7 @@ provide support in these cases.
 If you only want to run the refbox, we recommend to use Docker.
 
 ## Docker
-We provide Docker images on [Docker Hub](https://cloud.docker.com/u/robocuplogistics/repository/docker/robocuplogistics/rcll-refbox/).
+We provide Docker images on [Docker Hub](https://cloud.docker.com/u/robocuplogistics/repository/docker/robocuplogistics/rcll-refbox/).nd would also avoid checking the distance over and if the goal is not a waiting position
 
 To fetch the latest version (from branch `master`), pull the default image:
 ```
@@ -30,11 +30,8 @@ version numbers are the minimum version required and that we tested.
 Before posting any issues please make sure you meet these
 requirements.
 
-* [libmodbus](http://libmodbus.org/):
-  Required to communicate with the
-  [SPS](http://de.wikipedia.org/wiki/Speicherprogrammierbare_Steuerung)/
-  [PLC](http://en.wikipedia.org/wiki/Programmable_logic_controller) that
-  controls the machine signal lights and reads and writes the pucks' RFID chips.
+* [freeopcua](https://github.com/FreeOpcUa/freeopcua):
+  OPC-UA library to communicate with the PLCs on the MPS machines.
 * [CLIPS](http://clipsrules.sourceforge.net/):
   CLIPS ([CLIPS at Wikipedia](http://en.wikipedia.org/wiki/CLIPS)) is a rule-based production system. It is used to implement the core of the referee box - the knowledge base, game rules and flow control.
 * [clipsmm](http://sourceforge.net/projects/clipsmm/):
@@ -67,11 +64,14 @@ compatibility for Fedora is optimal. You can easily install all
 prerequisites using the following commands:
 
 ```
+$ sudo dnf install 'dnf-command(copr)'
+$ sudo dnf copr enable thofmann/freeopcua
 $ sudo dnf install \
-    avahi-devel  boost-devel  clips-devel  clipsmm-devel  gcc-c++ \
+    avahi-devel  boost-devel  clips-devel  clipsmm-devel freeopcua-devel gcc-c++ \
     gecode-devel  git  glibmm24-devel  gtkmm30-devel libmodbus-devel \
     mongodb-devel ncurses-devel  openssh-clients openssl-devel \
     protobuf-compiler protobuf-devel which yaml-cpp-devel
+
 ```
 
 All the packages are
@@ -99,6 +99,18 @@ sudo apt-get install
     protobuf-compiler
 ```
 Again note that version 2.4 of glibmm is correct.
+
+#### freeopcua
+There is currently no package for freeopcua for Ubuntu, so you will need to build it yourself:
+```
+$ git clone https://github.com/FreeOpcUa/freeopcua.git
+$ cd freeopcua
+$ mkdir -p build
+$ cd build
+$ cmake ..
+$ make
+$ sudo make install
+```
 
 ## Downloading and Compiling the refbox
 
