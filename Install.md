@@ -101,8 +101,14 @@ sudo apt-get install
 Again note that version 2.4 of glibmm is correct.
 
 #### freeopcua
-There is currently no package for freeopcua for Ubuntu, so you will need to build it yourself:
+There is currently no package for freeopcua for Ubuntu, so you will need to build it yourself.
+
+First, install the dependencies of freeopcua:
 ```
+$ sudo apt-get install libmbedtls-dev cmake
+```
+
+Then, clone the repository and build and install freeopcua:
 $ git clone https://github.com/FreeOpcUa/freeopcua.git
 $ cd freeopcua
 $ mkdir -p build
