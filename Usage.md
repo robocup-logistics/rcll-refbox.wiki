@@ -8,7 +8,7 @@ human referee. This controller can be either the graphical user
 interface (GUI) or the textual shell. At the moment the GUI is still
 work in progress, therefore we will explain how to use the textual shell
 with the refbox. The refbox implements the
-[rules and regulations](http://www.robocup-logistics.org/rules).
+[rules and regulations](https://github.com/robocup-logistics/rcll-rulebook).
 
 ## Concepts and Terminology
 
