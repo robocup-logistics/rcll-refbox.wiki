@@ -13,7 +13,7 @@ provide support in these cases.
 If you only want to run the refbox, we recommend to use Docker.
 
 ## Docker
-We provide Docker images on [Docker Hub](https://cloud.docker.com/u/robocuplogistics/repository/docker/robocuplogistics/rcll-refbox/).nd would also avoid checking the distance over and if the goal is not a waiting position
+We provide Docker images on [Docker Hub](https://cloud.docker.com/u/robocuplogistics/repository/docker/robocuplogistics/rcll-refbox/).
 
 To fetch the latest version (from branch `master`), pull the default image:
 ```
