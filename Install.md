@@ -114,10 +114,13 @@ $ git clone https://github.com/FreeOpcUa/freeopcua.git
 $ cd freeopcua
 $ mkdir -p build
 $ cd build
-$ cmake ..
+$ cmake -DSSL_SUPPORT_MBEDTLS=OFF ..
 $ make
 $ sudo make install
 ```
+
+Using `-DSSL_SUPPORT_MBEDTLS=OFF` fixes a bug on some systems (e.g., Ubuntu 16.04) with
+undefined references to function names related to encryption.
 
 ## Downloading and Compiling the refbox
 
