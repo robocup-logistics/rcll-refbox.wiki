@@ -12,6 +12,10 @@ provide support in these cases.
 
 If you only want to run the refbox, we recommend to use Docker.
 
+## Fedora COPR
+If you are on Fedora and just want to use the refbox, the easiest way is to use the Fedora RefBox COPR.
+Please see the [COPR installation instructions](https://copr.fedorainfracloud.org/coprs/thofmann/rcll-refbox/) to install the refbox from the COPR.
+
 ## Docker
 We provide Docker images on [Docker Hub](https://cloud.docker.com/u/robocuplogistics/repository/docker/robocuplogistics/rcll-refbox/).
 
