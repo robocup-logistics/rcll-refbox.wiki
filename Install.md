@@ -27,7 +27,8 @@ $ docker pull robocuplogistics/rcll-refbox
 *Note:* You do *not* need to follow the following sections if you use the Docker image.
 Please see [[Usage|Usage#docker]] for details how to run the container.
 
-## Prerequisites
+## Building the refbox from source
+### Prerequisites
 
 The following libraries are required to build and run the refbox. The
 version numbers are the minimum version required and that we tested.
@@ -60,7 +61,7 @@ requirements.
 Further you need GCC 4.6 or higher to support the necessary C++ features
 of the [C++11](http://en.wikipedia.org/wiki/C++11) standard.
 
-### Installing the Prerequisites on Fedora
+#### Installing the Prerequisites on Fedora
 
 Fedora has all necessary prerequisites available in their package
 repository. Some of them are maintained by the refbox authors, so
@@ -82,7 +83,7 @@ All the packages are
 required. It is correct that glibmm is of version 2.4. Afterwards
 proceed with the compilation instructions.
 
-### Installing the Prerequisites on Ubuntu
+#### Installing the Prerequisites on Ubuntu
 
 Ubuntu does not provide all the necessary packages. But we maintain a
 personal package archive (PPA) with the missing requirements [CLIPS
@@ -104,7 +105,7 @@ sudo apt-get install
 ```
 Again note that version 2.4 of glibmm is correct.
 
-#### freeopcua
+##### freeopcua
 There is currently no package for freeopcua for Ubuntu, so you will need to build it yourself.
 
 First, install the dependencies of freeopcua:
@@ -126,7 +127,7 @@ $ sudo make install
 Using `-DSSL_SUPPORT_MBEDTLS=OFF` fixes a bug on some systems (e.g., Ubuntu 16.04) with
 undefined references to function names related to encryption.
 
-## Downloading and Compiling the refbox
+### Downloading and Compiling the refbox
 
 To use the refbox it must be copied to your machine and then compiled.
 This assumes that you have all the prerequisites installed as described
@@ -135,7 +136,7 @@ above.
 There are two principal ways to get the refbox: either as a release
 archive (tarball) or via git.
 
-### Installing from tarball
+#### Installing from tarball
 
 Download the latest version's tarball from
 <https://github.com/robocup-logistics/rcll-refbox/releases>. Then unpack it like
@@ -146,7 +147,7 @@ tar xf rcll-refbox-0.6.0.tar.bz2
 cd rcll-refbox-0.6.0
 ```
 
-### Installing from Git repository
+#### Installing from Git repository
 
 The recommended way is get the source code via Git to make later updates
 easier. Especially now that the refbox is still very new it might need
@@ -167,7 +168,7 @@ $ cd rcll-refbox
 $ git pull --ff-only
 ```
 
-### Compiling the refbox
+#### Compiling the refbox
 
 To compile change to the base directory of the refbox, e.g. `rcll-refbox-0.5.0`  for tarball
 installations or just `rcll-refbox` for git clones. Then just type:
@@ -175,7 +176,7 @@ installations or just `rcll-refbox` for git clones. Then just type:
 $ make
 ```
 
-## Configuring the refbox
+### Configuring the refbox
 
 The default configuration should be usable mostly out-of-the-box. But
 most certainly you will need to setup the broadcast address of your
