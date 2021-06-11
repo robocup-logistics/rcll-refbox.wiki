@@ -54,9 +54,12 @@ requirements.
   Used to build the graphical interface to monitor and instruct the refbox.
 * [ncurses](http://www.gnu.org/software/ncurses/):
   Used to build the textual interface to monitor and instruct the refbox.
+* [rapidJSON](https://rapidjson.org/) For the new frontend
+* [microhttpd](https://www.gnu.org/software/libmicrohttpd/) For the new frontend
 * [MongoDB](http://www.mongodb.org):
   For automated and complete logging of log messages and network traffic to a
   database (optional).
+
 
 Further you need GCC 4.6 or higher to support the necessary C++ features
 of the [C++11](http://en.wikipedia.org/wiki/C++11) standard.
@@ -75,7 +78,8 @@ $ sudo dnf install \
     avahi-devel  boost-devel  clips-devel  clipsmm-devel freeopcua-devel gcc-c++ \
     gecode-devel  git  glibmm24-devel  gtkmm30-devel libmodbus-devel \
     mongodb-devel ncurses-devel  openssh-clients openssl-devel \
-    protobuf-compiler protobuf-devel which yaml-cpp-devel
+    protobuf-compiler protobuf-devel which yaml-cpp-devel \
+    libmicrohttpd-devel rapidjson-devel
 
 ```
 
@@ -101,7 +105,7 @@ sudo apt-get install
     libclipsmm-dev libgecode-dev libglibmm-2.4-dev libgtkmm-3.0-dev \
     libmodbus-dev libmodbus-dev libmongoclient-dev libncurses5-dev \
     libncursesw5-dev libprotobuf-dev libprotoc-dev libssl-dev libyaml-cpp-dev \
-    protobuf-compiler
+    protobuf-compiler libmicrohttpd-dev rapidjson-dev
 ```
 Again note that version 2.4 of glibmm is correct.
 
