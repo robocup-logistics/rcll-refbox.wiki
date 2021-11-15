@@ -42,12 +42,12 @@ machine settings, without worrying about all other possible custom options.
 
 Components are defined through the directory layout within the *cfg/*
 directory of the refbox.
-If a file *cfg/<component>/default_<component>.yaml* is present, the refbox
+If a file *cfg/***component***/default_***component***.yaml* is present, the refbox
 recognizes *<component>* and loads that file per default.
 If you wish to need to modify these options without modifying the default file,
 the refbox offers a command-line option
-*--cfg-<component> <yaml-file>* to load *<yaml-file>* instead of
-*deault_<component>.yaml*.
+*--cfg-***component*** **yaml-file** to load **yaml-file** instead of
+*deault_***component***.yaml*.
 
 In the example above, the refbox already provides a component *mps* and an
 alternative file *cfg/mps/mockup_mps.yaml*, which configures all MPS
@@ -60,8 +60,8 @@ Run the refbox with option *-h* for more information.
 ## Predefined Configuration Components
 All components contain configuration paths with the common prefix *llsrfb/*.
 Default components are distinguished based on the different prefixes they have.
-A component *<component>* usually contains configuration values under the prefix
-*llsfrb/<component>/*.
+A component **component** usually contains configuration values under the prefix
+*llsfrb/***component***/*.
 
 ### main
 As an exception to the naming convention, in *main/default_main.yaml* multiple
