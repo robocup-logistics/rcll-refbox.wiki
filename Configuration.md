@@ -1,15 +1,15 @@
 # RCLL Referee Box Configuration
 
-The refbox supports several configuration values that are stored in the
-`cfg/config.yaml` file in [YAML format](http://www.yaml.org/). YAML
-is a structured document format. For the configuration, especially note
+The refbox supports several configuration values that are stored in
+[YAML files](http://www.yaml.org/).
+YAML is a structured document format. For the configuration, especially note
 that the indentation is crucial. The document forms a tree where values
 are addressed by paths. Especially network related parameters might need
 to be changed.
 
 ## YAML Example
 
-A simple excerpt of the configuration file is used to explain the YAML
+A simple excerpt of a configuration file is used to explain the YAML
 structure.
 
     llsfrb:
@@ -24,37 +24,124 @@ values are implicitly determined to be one of unsigned integer, signed
 integer, float, boolean (true or false) or string (in that detection
 order).
 
-## Configuration Values
+## Customizating the Referee Box with YAML
+The refbox comes with default configurations, that may be tweaked for your
+specific setup.
 
-Path | Type | Default Value | Description
------|------|---------------|------------
-*/llsfrb/log/*|||
-level|string|debug|log level, one of debug, info, warn, error
-general|string|refbox.log|log file for general log messages
-clips|string|clips.log|Log output of the CLIPS system
-game|string|game.log|Game relevant messages, e.g. points awarded
-*/llsfrb/sps/*|||
-enable|bool|false|true to enable SPS/PLC support, false to run without
-host|string|!ipv4 192.168.1.77|Hostname or IP address of the SPS/PLC
-port|unsigned int|!tcp-port 502|TCP port on the SPS/PLC for modbus access
-test-lights|bool|false|Light pattern to test signals on startup?
-*/llsfrb/clips/*|||
-timer-interval|unsigned int|40|Period in milliseconds in which CLIPS is triggered
-main|string|refbox|The main file to load
-debug|bool|false|Enable CLIPS debugging, i.e. watching of facts and rules
-debug-level|unsigned int|2|debug levels: 0 ~ none, 1 ~ minimal, 2 ~ more, 3 ~ maximum
-unwatch-facts|list of strings|[time, rfid-input, signal, gamestate]|Fact templates '''not''' to watch if debugging is enabled
-unwatch-rules|list of strings|[retract-time, rfid-input-cleanup, net-send-beacon, update-gametime, update-last-time, net-send-GameState, net-send-OrderInfo, net-send-MachineInfo, net-send-PuckInfo, net-send-RobotInfo, exploration-send-MachineReportInfo]|Rules *not* to watch if debugging is enabled
-*/llsfrb/comm/*||||
-server-port|unsigned int|!tcp-port 4444|TCP port the refbox listens on for controller connections.
-peer-host|string|!ipv4 137.226.233.255|peer communication broadcast address. You will most likely need to change this.
-peer-port|unsigned int|!udp-port 4444|peer communication UDP port. If peer-send-port or peer-recv-port are not set the refbox will listen on and send to this port
-peer-send-port|unsigned int|!udp-port 4444|If set in combination with peer-recv-port the refbox will send broadcast data to this UDP port.
-peer-recv-port|unsigned int |!udp-port 4445|If set in combination with peer-send-port the refbox will list for broadcast data on this UDP port.
+To ease the effort, the configuration setup distinguishes between different
+components, which allows for fine-grained customization through running
+the refbox executable with additional command-line parameters..
+
+For example, in case you want to run the refbox, but do not wish to connect
+to real machines, you may need to either adapt the connection settings
+to your simulation setup or disable connections to functional OPCUA servers,
+so that the refbox may locally mockup machine interactions.
+
+Therefore it may be convenient to just change the configuration component for
+machine settings, without worrying about all other possible custom options.
+
+Components are defined through the directory layout within the *cfg/*
+directory of the refbox.
+If a file *cfg/<component>/default_<component>.yaml* is present, the refbox
+recognizes *<component>* and loads that file per default.
+If you wish to need to modify these options without modifying the default file,
+the refbox offers a command-line option
+*--cfg-<component> <yaml-file>* to load *<yaml-file>* instead of
+*deault_<component>.yaml*.
+
+In the example above, the refbox already provides a component *mps* and an
+alternative file *cfg/mps/mockup_mps.yaml*, which configures all MPS
+conections to the mockup modus.
+So running the refbox with options *--cfg-mps mps/mockup_mps.yaml* would do
+the trick.
+
+Run the refbox with option *-h* for more information.
+
+## Predefined Configuration Components
+All components contain configuration paths with the common prefix *llsrfb/*.
+Default components are distinguished based on the different prefixes they have.
+A component *<component>* usually contains configuration values under the prefix
+*llsfrb/<component>/*.
+
+### main
+As an exception to the naming convention, in *main/default_main.yaml* multiple
+second-level keywords are grouped together:
+
+Connection options to various external tools can be found under the follwoing
+prefixes:
+
+1. *llsfrb/shell/* regarding the refbox shell
+2. *llsfrb/webshop/* to use the [webshop](https://github.com/robocup-logistics/rcll-webshop)
+3. *llsfrb/websocket/* and *webview/* to interact with the
+[web frontend](https://github.com/robocup-logistics/rcll-refbox-frontend)
+4. *llsfrb/workpiece-tracking/* to play with workpiece tracking devices
+
+Additionally, there are:
+5. *llsfrb/log/* to tweak logging output
+6. *llsfrb/clips/* for CLIPS environment options (The engine that controls the refbox)
 
 
-## Further Information
+### mps
 
-For more information of the configuration file please read about the
-[Fawkes configuration](https://trac.fawkesrobotics.org/wiki/Configuration),
-which is using the same format and library.
+Prefix: *llsfrb/mps/*
+
+Purpose: Options to connect to MPS machines
+
+Note the two different connection modes *plc* and *mockup*. The former causes
+the refbox to connect to an OPC-UA server, the latter mocks up answers from
+the respective OPC-UA server under the assumption that the MPS works without
+errors.
+
+### mongodb
+
+Prefix: *llsfrb/mongodb/*
+
+Purpose: Connect to a mongodb backend for advanced logging
+
+Some advanced refbox features may require a connected mongodb backend, such
+as those in the *game* component.
+
+### game
+
+Prefix: *llsfrb/game/*
+
+Purpose: Control team and randomization options of RCLL games
+
+Options under this prefix are useful if you aim to play multiple games with
+the same field and/or order setup.
+
+### comm
+
+Prefix: *llsfrb/comm/*
+
+Purpose: Connection settings for the protobuf communication with the refbox
+
+You will most likely adapt the setting regarding the different host ip addresses
+according to your local network setup.
+
+### simulation
+
+Prefix: *llsfrb/simulation/*
+
+Purpose: Tweaks to sync up with a simulation environment
+
+The refbox can synchronize its time to a running gazebo environment, which
+allows for realistic simulations, when the real-time factor significantly
+deviates from 1.
+Alternatively, the realtime factor of the refbox itself can be changed.
+
+### challenges
+
+Prefix: *llsfrb/challenges/*
+
+Purpose: Play specific challenges instead of a full RCLL game
+
+The refbox allows to play a fully customized game through its challenge mode.
+This includes games played on smaller fields, deterministic orders, reduced
+number of machines and more.
+
+These customization options are also the baseline for the official RCLL
+challenge mode. Hence various different configuration options are provided.
+
+Consider using the [helper scripts](https://github.com/robocup-logistics/rcll-refbox/tree/master/etc/scripts)
+to conveniently start the refbox with the official challenges.
