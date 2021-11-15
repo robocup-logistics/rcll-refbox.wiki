@@ -24,7 +24,7 @@ values are implicitly determined to be one of unsigned integer, signed
 integer, float, boolean (true or false) or string (in that detection
 order).
 
-## Customizating the Referee Box with YAML
+## Customizing the Referee Box with YAML
 The refbox comes with default configurations, that may be tweaked for your
 specific setup.
 
@@ -77,6 +77,7 @@ prefixes:
 4. *llsfrb/workpiece-tracking/* to play with workpiece tracking devices
 
 Additionally, there are:
+
 5. *llsfrb/log/* to tweak logging output
 6. *llsfrb/clips/* for CLIPS environment options (The engine that controls the refbox)
 
