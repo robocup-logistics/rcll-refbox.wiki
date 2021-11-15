@@ -30,24 +30,27 @@ specific setup.
 
 To ease the effort, the configuration setup distinguishes between different
 components, which allows for fine-grained customization through running
-the refbox executable with additional command-line parameters..
+the refbox executable with additional command-line parameters.
 
 For example, in case you want to run the refbox, but do not wish to connect
-to real machines, you may need to either adapt the connection settings
-to your simulation setup or disable connections to functional OPCUA servers,
-so that the refbox may locally mockup machine interactions.
+to one/several/all real machines, you may need to either adapt the connection settings to fit your 
+simulation setup or disable connections to functional OPCUA servers. The latter can
+be achieved by using the mockup setting. If a machine is set locally to mockup the refbox may 
+locally mockup machine interactions.
 
-Therefore it may be convenient to just change the configuration component for
-machine settings, without worrying about all other possible custom options.
+In such a case, all the other configurations are irrelevant and do not need to be adapted, 
+only those for the component **machine** need to be changed. 
 
 Components are defined through the directory layout within the *cfg/*
 directory of the refbox.
 If a file *cfg/***component***/default_***component***.yaml* is present, the refbox
 recognizes *<component>* and loads that file per default.
-If you wish to need to modify these options without modifying the default file,
+If you wish to modify these options without modifying the default file,
 the refbox offers a command-line option
 *--cfg-***component*** **yaml-file** to load **yaml-file** instead of
-*deault_***component***.yaml*.
+*default_***component***.yaml*. In case of the mockup machine configuration, you can
+simply provide the path for the pre-existing mockup configuration, or rename the 
+mockup file as default file, such that it will be loaded without additional CL options.
 
 In the example above, the refbox already provides a component *mps* and an
 alternative file *cfg/mps/mockup_mps.yaml*, which configures all MPS
