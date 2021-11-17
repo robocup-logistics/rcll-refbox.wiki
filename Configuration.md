@@ -109,10 +109,19 @@ as those in the *game* component.
 
 Prefix: *llsfrb/game/*
 
-Purpose: Control team and randomization options of RCLL games
+Purpose: Control randomization options of RCLL games
 
 Options under this prefix are useful if you aim to play multiple games with
 the same field and/or order setup.
+
+### team
+
+Prefix: *llsfrb/game/*
+
+Purpose: Add your teamname and crypto key here
+
+These configurable options are also stored under the *game* prefix, but are specific to the teams that use the refbox.
+Since you most likely want to adapt these settings to your own needs, this is separed from the *game* component.
 
 ### comm
 
