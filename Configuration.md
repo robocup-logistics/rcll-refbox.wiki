@@ -158,3 +158,7 @@ challenge mode. Hence various different configuration options are provided.
 
 Consider using the [helper scripts](https://github.com/robocup-logistics/rcll-refbox/tree/master/etc/scripts)
 to conveniently start the refbox with the official challenges.
+
+## Tools and the RefBox Configuration
+Several companion tools require to know the RefBox configuration, e.g., the `rcll-refbox-instruct` tool.
+For those to work, you need to command the refbox to dump its current configuration, which can be done via the `--dump-cfg` option.
