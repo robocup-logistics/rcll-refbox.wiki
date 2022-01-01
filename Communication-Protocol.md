@@ -1,1 +1,7 @@
-TBD
+# General
+
+# Robots
+
+# Clients
+
+# Websockets
