@@ -10,10 +10,11 @@ For robots, the refbox is the single point of communication outside of team-inte
 Two different protocols are provided for refbox interaction. A Google protocol buffers based protocol can be for both communication scenarios (frontends and robots), but is phased out for frontends. A simple web socket based protocol using JSON for data formatting can be used to implement frontend applications. 
 
 # Protocol Buffers 
-
-## Overview
+Protocol Buffers (protobuf) are a data format used for serialisation of structured data. The formats are extensible and provide for basic data types, nesting, structure re-use, efficient serialization and deserialization, and variable-length lists. Compilers to create code for common languages like C++, Java, or Python to access the data are provided. The protobuf definitions for all messages that can used for communication with the refbox come with this repository. 
 
 ## Framing Protocol
+
+## Refbox
 
 ## Robots
 
