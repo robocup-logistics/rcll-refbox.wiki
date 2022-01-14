@@ -31,13 +31,13 @@ Header messages must be 4-byte-aligned, i.e. the addresses of the data entries i
 When sending a message over the network, first the protobuf message is serialized (to determine the payload size). Then the frame and message headers are prepared with the appropriate component ID, message type, and the payload size as just determined. Then the frame header is sent, possibly followed by an encryption IV, again followed by the message header and the serialized message. Examples of the message layout are provided in the following two figures:
 
 <p align="center">
-  <img src="">
+  <img src="https://raw.githubusercontent.com/wiki/robocup-logistics/rcll-refbox/images/protobuf_message_unencrypted.png">
   <br><br>
   <b>Figure 1: </b> Packet layout diagram for unencrypted messages.
 </p>
 
 <p align="center">
-  <img src="">
+  <img src="https://raw.githubusercontent.com/wiki/robocup-logistics/rcll-refbox/images/protobuf_message_encrypted.png">
   <br><br>
   <b>Figure 2: </b> Packet layout diagram for encrypted messages.
 </p>
@@ -114,7 +114,7 @@ Broadcast-based communication is further split up into three communication group
 ### Communication Groups
 
 <p align="center">
-  <img src="">
+  <img src="https://raw.githubusercontent.com/wiki/robocup-logistics/rcll-refbox/images/protobuf_channels.png">
   <br><br>
   <b>Figure 3: </b> Communication channels and groups for the refbox.
 </p>
