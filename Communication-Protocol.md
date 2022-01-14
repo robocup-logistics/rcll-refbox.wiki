@@ -2,24 +2,24 @@ UNDER CONSTRUCTION
 
 # Preface
 
-This wiki entry is based on the Integration Manual for the RCLL refbox, authored by Tim Niemueller, last updated June 2015. It is supposed to replace the document and be an up-to-date and evolving documentation of the interaction methods with the RCLL refbox. It represents an ongoing effort to make the RoboCup Logistics League more accessible and better documented. If you find any errors or inconsistencies in the documentation or need information that is not provided in this document please contact <swoboda@kbsg.rwth-aachen.de>
+This wiki entry is based on the Integration Manual for the RCLL refbox, authored by Tim Niemueller, last updated June 2015. It is supposed to replace the document and be an up-to-date and evolving documentation of the interaction methods with the RCLL refbox. It represents an ongoing effort to make the RoboCup Logistics League more accessible and better documented. If you find any errors or inconsistencies in the documentation or need information that is not provided in this document please contact <robocup-logistics-tc@lists.kbsg.rwth-aachen.de>
 
 -- The 2022 RoboCup Logistics League Technical Committee.
 
 # General
 The referee box (refbox) is the software component of the RCLL competition tasked with automatic evaluation, monitoring, and control of the game. As such, it provides communication interfaces for referee-side frontends and for the robots of the participating teams. Because of their different usage scenarios, different methods of communication are used.
 
-For referee-side frontends, typically a stable connection between the actual refbox and a frontend-client is assumed. Functionality provided by these interfaces allow full control of an appropriately configured refbox. These include setting the teams, switching phases, manually adding points and conforming deliveries.
+For referee-side frontends, typically a stable connection between the actual refbox and a frontend-client is assumed. Functionality provided by these interfaces allow full control of an appropriately configured refbox. These include setting the teams, switching phases, manually adding points and confirming deliveries.
 
 For robots, the refbox is the single point of communication outside of team-internal communication. It provides all essential game information (i.e. ground truths for machine positions, game time, game phase, orders, machine configurations) and is the single point of instruction for all the machines on the field. Additionally, robots need to transmit beacon signals periodically to the refbox. Because of potentially unstable wifi setups in competition environments, a stable connection can not be assumed for robot <-> refbox communication. 
 
-Two different protocols are provided for refbox interaction. A Google protocol buffers based protocol can be for both communication scenarios (frontends and robots), but is phased out for frontends. A simple web socket based protocol using JSON for data formatting can be used to implement frontend applications. 
+Two different protocols are provided for refbox interaction. A [Google protocol buffers](https://developers.google.com/protocol-buffers) based protocol is used for the robot <-> refbox communication. A simple web socket based protocol using JSON for data formatting can be used to implement frontend applications. 
 
 # Protocol Buffers-based Communication
-The first method of communicating with the referee box is a Protocol Buffers based binary protocol. This method is the original way of interacting with the refbox and are curently the only allowed metod for robot <-> refbox interaction.
+This method is used for robot <-> refbox interactions. In the following, the basic structure of messages and data transfer are explained.
 
 ## Protocol Buffers Overview 
-Protocol Buffers (protobuf) are a data format used for serialisation of structured message data. The format is extensible and provides for basic data types, nesting, structure re-use, efficient serialization and deserialization, and variable-length lists. The message types are defined in a special definition language akin to C/C++ structs. In order to easily serialize and deserialize data in the protobuf format, special compilers are provided. These take the protobuf message definition and automatically create code for creating and reading messages in the provided protobuf definitions in common languages like C++, Java or Python. The protobuf definitions for all messages that can be used for communication with the refbox come with this repository -> link. Please refer to the code for a list of available message types. Please refer to code.google.com/p/protobuf for a more detailed description. 
+Protocol Buffers (protobuf) are a data format used for serialisation of structured message data. The format is extensible and provides for basic data types, nesting, structure re-use, efficient serialization and deserialization, and variable-length lists. The message types are defined in a special definition language akin to C/C++ structs. In order to easily serialize and deserialize data in the protobuf format, special compilers are provided. These take the protobuf message definition and automatically create code for creating and reading messages in the provided protobuf definitions in common languages like C++, Java or Python. The protobuf definitions for all messages that can be used for communication with the refbox are [part of this repository](https://github.com/robocup-logistics/rcll-refbox/tree/master/src/msgs)). Please refer to the [official Google protobuf documentation](https://developers.google.com/protocol-buffers/) for a more detailed description of the protobuf data format. 
 
 ## Framing Protocol
 Since serialized protobuf message do not contain information about the message length or type, or additional space for additional meta data like encryption-related information, a framing protocol is used which wraps the serialized protobuf messages and allows for easier handling of the messages on the receiver's side. The protocol consists of two parts, a protocol frame which contains the message-related meta data and a message header. 
@@ -27,7 +27,7 @@ Since serialized protobuf message do not contain information about the message l
 Each message that is sent over the network is prepended by the headers. The receiver can use the definition of the header and the information contained within to read the following serialized protobuf message correctly. 
 
 ### Header Format
-Header messages must be 4-byte-aligned, i.e. the addresses of the data entries is evenly divisible by 4. The size of the frame header message structure sums up to exactly eight bytes when sent over the network, the message header will be exactly four bytes. All contained numbers must be encoded in network byte order (big endian, most significant bit first). The numbers are encoded as 8 (uint8 t), 16 (uint16 t) or 32 bit (uint32 t) unsigned integers respectively.
+Header messages must be 4-byte-aligned, i.e. the addresses of the data entries is evenly divisible by 4. The size of the _frame header_ message structure sums up to exactly eight bytes when sent over the network, the _message header_ will be exactly four bytes. All contained numbers must be encoded in network byte order (big endian, most significant bit first). The numbers are encoded as 8 (uint8 t), 16 (uint16 t) or 32 bit (uint32 t) unsigned integers respectively.
 When sending a message over the network, first the protobuf message is serialized (to determine the payload size). Then the frame and message headers are prepared with the appropriate component ID, message type, and the payload size as just determined. Then the frame header is sent, possibly followed by an encryption IV, again followed by the message header and the serialized message. Examples of the message layout are provided in the following two figures:
 
 <p align="center">
@@ -63,15 +63,11 @@ typedef struct {
 ```
 
 The following fields are contained:
-<p></p>
-*  **protocol version:** The version of the protocol. The current protocol version is **2**
-*  **cipher:** Indicates the cipher suite that is used. The following values can be used: <table>
-*  **reserved:** Currently unused for future extensions. Bytes must be set to 0.
-*  **payload size:** Size in bytes of the following payload. This does include the message header and the serialized protobuf message. It does not include an encryption IV header (if required by cipher). The payload size must be encoded in network byte order (big-endian).
-<p></p>
+- **protocol version**: The version of the protocol. The current protocol version is **2**
+- **cipher:** Indicates the cipher suite that is used. The following values can be used: <table>
+- **reserved:** Currently unused for future extensions. Bytes must be set to 0.
+- **payload size:** Size in bytes of the following payload. This does include the message header and the serialized protobuf message. It does not include an encryption IV header (if required by cipher). The payload size must be encoded in network byte order (big-endian). </p>
 The fields must be contained in the given sizes and order but do not need to be implemented as a C++ struct. 
-
-<!-- end of the list --></p>
 
 ### Message Header
 
