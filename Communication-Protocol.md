@@ -41,7 +41,9 @@ When sending a message over the network, first the protobuf message is serialize
   <br><br>
   <b>Figure 2: </b> Packet layout diagram for encrypted messages.
 </p>
+
 ### Frame Header
+
 The frame header corresponds to the following C++ struct:
 ```
 typedef struct {
@@ -59,13 +61,20 @@ typedef struct {
   uint32_t payload_size ;
 } frame_header_t ;
 ```
-It does not need to be implemented as a C++ struct. The following fields are contained:
-- **protocol version:** The version of the protocol. The current protocol version is **2**
-- **cipher:** Indicates the cipher suite that is used. The following values can be used: <table>
-- **reserved:** Currently unused for future extensions. Bytes must be set to 0.
-- **payload size:** Size in bytes of the following payload. This does include the message header and the serialized protobuf message. It does not include an encryption IV header (if required by cipher). The payload size must be encoded in network byte order (big-endian).
+
+The following fields are contained:
+<p></p>
+*  **protocol version:** The version of the protocol. The current protocol version is **2**
+*  **cipher:** Indicates the cipher suite that is used. The following values can be used: <table>
+*  **reserved:** Currently unused for future extensions. Bytes must be set to 0.
+*  **payload size:** Size in bytes of the following payload. This does include the message header and the serialized protobuf message. It does not include an encryption IV header (if required by cipher). The payload size must be encoded in network byte order (big-endian).
+<p></p>
+The fields must be contained in the given sizes and order but do not need to be implemented as a C++ struct. 
+
+<!-- end of the list --></p>
 
 ### Message Header
+
 The message header corresponds to the following C++ struct:
 ```
 typedef struct {
