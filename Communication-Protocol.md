@@ -30,9 +30,17 @@ Each message that is sent over the network is prepended by the headers. The rece
 Header messages must be 4-byte-aligned, i.e. the addresses of the data entries is evenly divisible by 4. The size of the frame header message structure sums up to exactly eight bytes when sent over the network, the message header will be exactly four bytes. All contained numbers must be encoded in network byte order (big endian, most significant bit first). The numbers are encoded as 8 (uint8 t), 16 (uint16 t) or 32 bit (uint32 t) unsigned integers respectively.
 When sending a message over the network, first the protobuf message is serialized (to determine the payload size). Then the frame and message headers are prepared with the appropriate component ID, message type, and the payload size as just determined. Then the frame header is sent, possibly followed by an encryption IV, again followed by the message header and the serialized message. Examples of the message layout are provided in the following two figures:
 
-<graphic 1>
-<graphic 2>
+<p align="center">
+  <img src="">
+  <br><br>
+  <b>Figure 1: </b> Packet layout diagram for unencrypted messages.
+</p>
 
+<p align="center">
+  <img src="">
+  <br><br>
+  <b>Figure 2: </b> Packet layout diagram for encrypted messages.
+</p>
 ### Frame Header
 The frame header corresponds to the following C++ struct:
 ```
@@ -95,6 +103,12 @@ For robot<->refbox communication, which is realised wirelessly through WiFi, dif
 Broadcast-based communication is further split up into three communication groups: public, team cyan, and team magenta. Generally, teams should only send on their private team channel and listen to both, the team and the public channel. The refbox will send its beacon signal and the game state on the public channel, as it is the same for both teams. Other messages like order information or exploration info is sent per team. The exact assignment is specified in the message descriptions.
 
 ### Communication Groups
+
+<p align="center">
+  <img src="">
+  <br><br>
+  <b>Figure 3: </b> Communication channels and groups for the refbox.
+</p>
 
 The refbox differentiates a total of four communication groups. These are visualized in Figure 3. Each team needs to open two and only two broadcast peer communication channels during the game. The four groups are:
 - **stream:** The refbox accepts stream client connections on TCP port 4444. During the tournament, connections will most likely only be allowed from the local or selected hosts. Neither a robot nor any other team’s device may use the stream protocol to communicate with the refbox.
