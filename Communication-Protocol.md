@@ -64,7 +64,7 @@ typedef struct {
 
 The following fields are contained:
 - **protocol version**: The version of the protocol. The current protocol version is **2**
-- **cipher:** Indicates the cipher suite that is used. The following values can be used: <table>
+- **cipher:** Indicates the cipher suite that is used. The following values can be used: <table> TODO </table>
 - **reserved:** Currently unused for future extensions. Bytes must be set to 0.
 - **payload size:** Size in bytes of the following payload. This does include the message header and the serialized protobuf message. It does not include an encryption IV header (if required by cipher). The payload size must be encoded in network byte order (big-endian). </p>
 The fields must be contained in the given sizes and order but do not need to be implemented as a C++ struct. 
@@ -89,9 +89,9 @@ The encryption currently implemented is intended to serve as a basic protection 
 
 The framing protocol supports per-message encryption based on a symmetric block cipher. For now, the supported encryption modes are based on the AES2 with either 128 or 256 bit key length in either electronic code book (ECB) or cipher block chaining (CBC) mode. For the tournament, the referee box will be configured to use the AES-128-CBC mode. This means that there will be a 16 byte initialization vector (IV) which is used to generate different encrypted messages for the same input (as long as different IVs are provided).
 
-The protobuf_comm library handles this transparently for you. All you need to do is to setup encryption on the team channel broadcast peer (see below). Should you choose to create your own implementation, please still take protobuf comm’s BufferEncryptor and BufferDecryptor classes for reference. The IV must be different for each transmitted message.
+The protobuf_comm library ([integrated in refbox](https://github.com/robocup-logistics/rcll-refbox/tree/master/src/libs/protobuf_comm) or [standalone version](https://github.com/fawkesrobotics/protobuf_comm)) handles this transparently for you. All you need to do is to setup encryption on the team channel broadcast peer (see [Section Communication Modes](#Communication-Modes)). Should you choose to create your own implementation, please still take protobuf comm’s BufferEncryptor and BufferDecryptor classes for reference. The IV must be different for each transmitted message.
 
-Encryption on the team channels should be configured only if the refbox announced the respective team name for on of the two colors. Teams may never send messages on a private team channel if it is configured for a team different than their own.
+Encryption on the team channels should be configured only if the refbox announced the respective team name for one of the two colors. Teams may never send messages on a private team channel if it is configured for a team different than their own.
 
 The recommended flow for setting up encryption is like this:
 - Listen to public channel for GameState messages
@@ -121,18 +121,18 @@ The refbox differentiates a total of four communication groups. These are visual
 - **team channels:** There are two team channels on UDP ports 4441 (cyan) and 4442 (magenta). Each channel will be encrypted with a team-specific encryption key that is created and provided to the teams at the beginning of the tournament (and might be re-configured later should the need arise). It is used for the private communication between the teams and the referee box.
 
 # Websockets-based Communication
-During the development of the new RCLL refbox frontend (which was developed with support from a grant provided by the RoboCup federation) the need for a more simple communication method became obvious. While protobufs are a common and well established method for network communication in languages like C++, they are not the preferred technology in web development. The requirements thus were defined as: web-native method, assumed stable connection (potentially same device), easy extensability and no unnecessary framing overhead. 
+While protobufs are a common and well established method for network communication in languages like C++, they are not the preferred technology in web development. The [RCLL refbox frontend](https://github.com/robocup-logistics/rcll-refbox-frontend) (which was developed with support from a grant provided by the RoboCup federation)  had the following requirements for communication: web-native method, assumed stable connection (potentially same device), easy extendability and no unnecessary framing overhead. 
 
-The decision was made to use websockets as the method of communication and to use the JSON format (which is native to JavaScript) as the format for the data. Because of the assumed stable connection and small size, message are sent and received as one packet. As with the protobuf based communication for refbox clients, no encryption is used.
+The decision was made to use [websockets](https://developer.mozilla.org/en-US/docs/Web/API/WebSockets_API)  as the method of communication and to use the JSON format (which is native to JavaScript) as the format for the data. Because of the assumed stable connection and small size, message are sent and received as one packet.
 
 This communication method can be used to send instructions to the refbox to control the game and to receive information about the game which can be used for different visualization applications. 
 
 ## Websockets and JSON
 Websockets are a simple way of establishing a TCP-based socket connection through HTTP. They are an extension of normal HTTP requests that allow persistent connections of a web application with a server and thus can be viewed as a form of successor to REST and other non-persistent communication methods previously used in the development of web applications. 
 
-JSON is the native format of JavaScript for describing dictionary-like data structures. It specifically refers to the serialized plain-text representation of such objects which have become a common standard for simple data exchange protocols thanks to the wide support and human-readable format. Schemas can be used to define and validate JSON messages. 
+[JSON](https://www.json.org/json-en.html) is the native format of JavaScript for describing dictionary-like data structures. It specifically refers to the serialized plain-text representation of such objects which have become a common standard for simple data exchange protocols thanks to the wide support and human-readable format. Schemas can be used to define and validate JSON messages. 
 
-The message definitions (schemas) for all available messages can be found in the refbox code (-> link). Please refer to the code for message documentation.
+The message definitions (schemas) for all available messages can be found in the refbox repository (see [message schemas](https://github.com/robocup-logistics/rcll-refbox/tree/master/src/libs/websocket/message_schemas)).
 
 ## Protocol
 No particular protocol is used for the websocket communication mode. The websocket communication method needs to be activated in the settings. Once the refbox starts, clients can connect to the specified port. Once they are connected they will receive updates from the refbox. First a set of semi-constant messages are sent, then regular updates will be sent. Instructions can be sent from clients directly after connection. 
@@ -142,13 +142,13 @@ Messages are expected to be sent as one packet and received as such. To provide 
 ## Communication Modes
 Two communication modes exist defined by the sending side. Messages that the refbox sends out represent the current state of the game and associated information. Messages that a client can send are instructions to the refbox. These are the only possible forms of communication using the websocket interface. No robot<->refbox communication through this method is supported.
 
-### Refbox
-The refbox sends the same messages to all connected clients. No special types of clients are acknowledged in terms of data that is sent out. Data packages coming from the refbox are dealt in a send-and-forget way. That means once the message is sent out, it is not known on the refbox side anymore. There is no need or way to acknowledge any of the incoming messages. This approach is used because data is sent out periodically with a high periodicity. That means that in the unlikely event of data loss (given the envisioned usage scenario), the same or updated data will be sent out again after a short timespan.
+### Refbox->Clients Communication
+The refbox sends the same messages to all connected clients. No special types of clients are acknowledged in terms of data that is sent out. Data packages coming from the refbox are dealt in a send-and-forget way. That means once the message is sent out, it is not known on the refbox side anymore. There is no need or way to acknowledge any of the incoming messages. This approach is used because data is sent out periodically with a high frequency. That means that in the unlikely event of data loss (given the envisioned usage scenario), the same or updated data will be sent out again after a short timespan.
 
 Certain constant or semi-constant information is sent at once to a newly connected client once the connection was established. This includes the current information on the current state of the game (including points and point history, team names, and game phase), machine information and order information. Please refer to the code for examples and definitions of the messages. 
 
-### Clients
-Clients can send commands to the refbox to control the state of the game after establishing the websocket connection. The commands are in JSON format and are sent as plain text just like information that comes from the refbox. Any valid command message can be sent at any given time, but the correct behavior of the refbox can only be guaranteed for valid commands given its current state. The set of possible instructions is equal to that provided by the old protobuf based CLI. The following instructions are possible:
+### Clients->Refbox Communication
+Clients can send commands to the refbox to control the state of the game after establishing the websocket connection. The commands are in JSON format and are sent as plain text just like information that comes from the refbox. Any valid command message can be sent at any given time, but the correct behavior of the refbox can only be guaranteed for valid commands given its current state. The following instructions are possible:
 - set game phase
 - set game state
 - set team name magenta/cyan
@@ -157,4 +157,4 @@ Clients can send commands to the refbox to control the state of the game after e
 - start/pause game
 - set bots to maintenance 
 
-Sending instructions to the refbox is currently unprotected. That means that any connected client can send instructions to the refbox. However, it is planned to use a simple on-connection password authentication in the future to restrict access to control functionality. For the format of the message please refer to the code.
+Sending instructions to the refbox is currently unprotected. That means that any connected client can send instructions to the refbox. However, it is planned to use a simple on-connection password authentication in the future to restrict access to control functionality.
