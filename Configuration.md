@@ -114,6 +114,9 @@ Purpose: Control randomization options of RCLL games
 Options under this prefix are useful if you aim to play multiple games with
 the same field and/or order setup.
 
+See [cfg/game/load_game.yaml](https://github.com/robocup-logistics/rcll-refbox/blob/master/cfg/game/load_game.yaml)
+for an example configuration that allows to restore the field that was loaded on the last refbox startup.
+
 ### team
 
 Prefix: *llsfrb/game/*
