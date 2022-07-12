@@ -17,6 +17,8 @@ in detail below.
 
 ### Import the jar
 
+_Note: The links to the JAR files are currently dead, please use the repository instead (see below)_
+
 If you only want to use the library and not modify it for your needs,
 download the protobuf\_comm.jar from
 [here](http://files.fawkesrobotics.org/llsf-refbox/protobuf_comm_java).
