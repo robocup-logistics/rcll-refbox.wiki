@@ -1,6 +1,6 @@
 # Refbox Communication with Java
 
-The [Referee Box (refbox)](https://trac.fawkesrobotics.org/wiki/RCLLRefBox)
+The [Referee Box (refbox)](https://github.com/robocup-logistics/rcll-refbox/wiki)
 controls, monitors, and evaluates the game. In order to communicate with the
 refbox, for example to receive the current game state, you need to use
 the protobuf\_comm library. This tutorial explains how to get, import
@@ -47,14 +47,10 @@ Build Path -\> Add to Build Path.
 
 ### Import the source code
 
-To import the source code as a new project into Eclipse, you need to
-download protobuf\_comm\_java.zip from
-[here](http://files.fawkesrobotics.org/llsf-refbox/protobuf_comm_java).
-Extract the zip and move the resulting folder into your workspace. Or
-clone our git repository by executing the following command on the
+Clone our git repository by executing the following command on the
 command line:
 
-    $ git clone git://git.fawkesrobotics.org/protobuf_comm_java.git
+    $ git clone https://github.com/robocup-logistics/protobuf_comm_java
 
 
 If you use the git repository instead of the zip file, you can stay
