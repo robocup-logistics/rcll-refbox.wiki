@@ -11,7 +11,37 @@ For referee-side frontends, typically a stable connection between the actual ref
 
 For robots, the refbox is the single point of communication outside of team-internal communication. It provides all essential game information (i.e. ground truths for machine positions, game time, game phase, orders, machine configurations) and is the single point of instruction for all the machines on the field. Additionally, robots need to transmit beacon signals periodically to the refbox. Because of potentially unstable wifi setups in competition environments, a stable connection can not be assumed for robot <-> refbox communication. 
 
-Two different protocols are provided for refbox interaction. A [Google protocol buffers](https://developers.google.com/protocol-buffers) based protocol is used for the robot <-> refbox communication. A simple web socket based protocol using JSON for data formatting can be used to implement frontend applications. 
+Two different protocols are provided for refbox interaction. A [Google protocol buffers](https://developers.google.com/protocol-buffers) based protocol is used for the robot <-> refbox communication. A simple web socket based protocol using JSON for data formatting can be used to implement frontend applications.
+
+##  Overview
+This section covers all information required to setup the communication between a robot and the referee box, hence it focuses on the protobuf interface of the refbox.
+
+In order to establish a protobuf connection with the refbox, we recommend to check out the java library **TODO** or the C++ library [protobuf-comm](https://github.com/fawkesrobotics/protobuf_comm). The [C++ tools of the refbox](https://github.com/robocup-logistics/rcll-refbox/tree/master/src/tools) uses protobuf-comm and may may be a useful starting point to see how a protobuf connection with the refbox can be established, such that messages can be sent and received.
+
+It is essential to match the peer configuration (used [ports, broadcast addresses](https://github.com/robocup-logistics/rcll-refbox/blob/e8d8b1c5f5de1af7b1c8abb373807c84735f7cf7/cfg/comm/default_comm.yaml#L21-L40) as well as the [team-specific crypto-key](
+https://github.com/robocup-logistics/rcll-refbox/blob/e8d8b1c5f5de1af7b1c8abb373807c84735f7cf7/cfg/team/default_team.yaml#L6-L10
+)) with the configuration of the refbox and to adapt the configuration as needed.
+
+### Messages sent from the refbox
+The refbox sends all relevant information out periodically with high frequency. Exact frequencies vary by message type, exact information [can be found here](https://github.com/robocup-logistics/rcll-refbox/blob/e8d8b1c5f5de1af7b1c8abb373807c84735f7cf7/src/games/rcll/globals.clp#L13-L27).
+
+Via the public channel it sends:
+ - [Beacon Signals](https://github.com/robocup-logistics/rcll-refbox/blob/e8d8b1c5f5de1af7b1c8abb373807c84735f7cf7/src/msgs/BeaconSignal.proto) to indicate that the connection is alive
+ - [Game State](https://github.com/robocup-logistics/rcll-refbox/blob/e8d8b1c5f5de1af7b1c8abb373807c84735f7cf7/src/msgs/GameState.proto) information, including the assignment between the team name and the team color, scores for each team and general information about game time, phase and state. 
+ - [Robot Info](https://github.com/robocup-logistics/rcll-refbox/blob/e8d8b1c5f5de1af7b1c8abb373807c84735f7cf7/src/msgs/RobotInfo.proto) which is useful in order to get notified when a robot is put into maintenance. Note that pose information from robots is not published by the refbox.
+ - [Order Info](https://github.com/robocup-logistics/rcll-refbox/blob/e8d8b1c5f5de1af7b1c8abb373807c84735f7cf7/src/msgs/OrderInfo.proto) containing all orders that are active (only sent in PRODUCTION phase).
+
+Via the team channel it sends:
+ - [Machine Info](https://github.com/robocup-logistics/rcll-refbox/blob/e8d8b1c5f5de1af7b1c8abb373807c84735f7cf7/src/msgs/MachineInfo.proto) for each machine in the own team. It provides the names, machine types, available ring colors (for ring stations) and (if exploration stage is over) the position of the machine (pose, zone, rotation). Other information defined in that message is not provided to the teams.
+ - [Ring Info](https://github.com/robocup-logistics/rcll-refbox/blob/e8d8b1c5f5de1af7b1c8abb373807c84735f7cf7/src/msgs/RingInfo.proto) regarding the payments necessary for each ring color.
+ - [Machine Report Info](https://github.com/robocup-logistics/rcll-refbox/blob/e8d8b1c5f5de1af7b1c8abb373807c84735f7cf7/src/msgs/MachineReport.proto) to provide feedback about reported machines during exploration.
+
+### Messages sent to the refbox
+The refbox expects to receive:
+ - [Beacon Signals](https://github.com/robocup-logistics/rcll-refbox/blob/e8d8b1c5f5de1af7b1c8abb373807c84735f7cf7/src/msgs/BeaconSignal.proto) for each robot. Optionally, a pose can be included which may be useful for frontends and visualization tools
+ - [Prepare Machine](https://github.com/robocup-logistics/rcll-refbox/blob/e8d8b1c5f5de1af7b1c8abb373807c84735f7cf7/src/msgs/MachineInstructions.proto) messages whenever a machine should be prepared. The Machine Info sent by the refbox will include the changed state of the machine once the message has been processed.
+ - [Reset Machine](https://github.com/robocup-logistics/rcll-refbox/blob/e8d8b1c5f5de1af7b1c8abb373807c84735f7cf7/src/msgs/MachineInstructions.proto) messages whenever a machine should be manually set to broken in order to reset its default state.
+
 
 # Protocol Buffers-based Communication
 This method is used for robot <-> refbox interactions. In the following, the basic structure of messages and data transfer are explained.
