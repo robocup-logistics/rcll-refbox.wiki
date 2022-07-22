@@ -20,12 +20,12 @@ and one phase only active at any one time. The possible phases are:
   - **PRE\_GAME**: The game is prepared but not yet started. Teams are
     free to perform setup preparations. When the refbox is started it
     defaults to this phase. Setting the state to RUNNING (see below)
-    will automatically advance to the EXPLORATION phase.
-  - **EXPLORATION**: exploration phase as described in the rulebook.
+    will automatically advance to the PRODUCTION phase.
+  - **EXPLORATION**: exploration phase as utilized in the rulebook prior to the 2022 release.
     It lasts for 3 minute after which the refbox automatically switches
     to the PRODUCTION phase.
   - **PRODUCTION**: production phase as described in the rulebook. It
-    lasts for 15 minutes after which the refbox automatically switches
+    lasts for 20 minutes after which the refbox automatically switches
     to the POST\_GAME phase.
   - **POST\_GAME**: The game has ended.
 
@@ -99,8 +99,13 @@ e.g.,
 
 to use the local `./config.yml`.
 
+## Using the Web Frontend
+
+The refbox can be controlled via a [web-based frontend](https://github.com/robocup-logistics/rcll-refbox-frontend).
+
 ## Using the shell
 
+The shell is deprecated in favor of the web-based frontend.
 The shell is started with the command `bin/rcll-refbox-shell`. You can
 quit in the main screen (when no menu is open) typing 'q'. Note that
 quitting the shell will **not** end the refbox itself. After startup
