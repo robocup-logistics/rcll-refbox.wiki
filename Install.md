@@ -74,6 +74,7 @@ prerequisites using the following commands:
 ```
 $ sudo dnf install 'dnf-command(copr)'
 $ sudo dnf copr enable thofmann/freeopcua
+$ sudo dnf copr enable thofmann/clips-6.31
 $ sudo dnf install \
     avahi-devel  boost-devel  clips-devel  clipsmm-devel freeopcua-devel gcc-c++ \
     gecode-devel  git  glibmm24-devel  gtkmm30-devel libmodbus-devel \
