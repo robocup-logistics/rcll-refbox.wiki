@@ -17,11 +17,11 @@ If you are on Fedora and just want to use the refbox, the easiest way is to use 
 Please see the [COPR installation instructions](https://copr.fedorainfracloud.org/coprs/thofmann/rcll-refbox/) to install the refbox from the COPR.
 
 ## Docker
-We provide Docker images on [Docker Hub](https://cloud.docker.com/u/robocuplogistics/repository/docker/robocuplogistics/rcll-refbox/).
+We provide Docker images on [quay.io](https://quay.io/repository/robocup-logistics/rcll-refbox?tab=info).
 
 To fetch the latest version (from branch `master`), pull the default image:
 ```
-$ docker pull robocuplogistics/rcll-refbox
+$ docker pull quay.io/robocup-logistics/rcll-refbox
 ```
 
 *Note:* You do *not* need to follow the following sections if you use the Docker image.
