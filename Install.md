@@ -1,20 +1,9 @@
 # Installing the RCLL Referee Box
 
 The [RCLL Referee Box (refbox)](http://www.robocup-logistics.org/refbox) is
-developed on [Fedora Linux](http://www.fedoraproject.org).  We also aim to
-support the latest [Ubuntu](http://www.ubuntu.com)
-[LTS Release](https://wiki.ubuntu.com/Releases).  It will work on both systems,
-but only Fedora comes with all prerequisites out-of-the-box and we recommend it
-for development and running the refbox. In principal, it should work on any
-Linux or Unix system that can provide for the required libraries. We would
-welcome any success reports and instructions to add to this page, but we cannot
-provide support in these cases.
+developed on [Fedora Linux](http://www.fedoraproject.org).
 
 If you only want to run the refbox, we recommend to use Docker.
-
-## Fedora COPR
-If you are on Fedora and just want to use the refbox, the easiest way is to use the Fedora RefBox COPR.
-Please see the [COPR installation instructions](https://copr.fedorainfracloud.org/coprs/thofmann/rcll-refbox/) to install the refbox from the COPR.
 
 ## Docker
 We provide Docker images on [quay.io](https://quay.io/repository/robocup-logistics/rcll-refbox?tab=info).
@@ -44,6 +33,8 @@ requirements.
 * [protobuf](http://code.google.com/p/protobuf/):
   Used for network communication message structure definition. All communication
   from and to the refbox uses a simple network protocol with protobuf messages.
+* [protobuf_comm](https://github.com/fawkesrobotics/protobuf_comm):
+  Protobuf Wrapper for peer-to-peer communication.
 * [Boost](http://www.boost.org/):
   Boost is a library used in particular for internal signaling using
   [Boost Signals2](http://www.boost.org/libs/signals2/) and asynchronous I/O
@@ -75,11 +66,12 @@ prerequisites using the following commands:
 $ sudo dnf install 'dnf-command(copr)'
 $ sudo dnf copr enable thofmann/freeopcua
 $ sudo dnf copr enable thofmann/clips-6.31
+$ sudo dnf copr enable tavie/clips_protobuf
 $ sudo dnf install \
     avahi-devel  boost-devel  clips-devel  clipsmm-devel freeopcua-devel gcc-c++ \
     gecode-devel  git  glibmm24-devel  gtkmm30-devel libmodbus-devel \
     mongodb-devel ncurses-devel  openssh-clients openssl-devel \
-    protobuf-compiler protobuf-devel which yaml-cpp-devel \
+    protobuf-compiler protobuf-devel which yaml-cpp-devel protobuf_comm-devel \
     libmicrohttpd-devel rapidjson-devel
 
 ```
@@ -87,70 +79,6 @@ $ sudo dnf install \
 All the packages are
 required. It is correct that glibmm is of version 2.4. Afterwards
 proceed with the compilation instructions.
-
-#### Installing the Prerequisites on Ubuntu
-
-Ubuntu does not provide all the necessary packages. But we maintain a
-personal package archive (PPA) with the missing requirements [CLIPS
-PPA](https://launchpad.net/~timn/+archive/clips). You can enable it
-using the following commands:
-```
-$ sudo add-apt-repository ppa:timn/clips
-$ sudo apt-get update
-```
-Afterwards you can install the
-prerequisites with the following command:
-```
-sudo apt-get install
-    libboost-all-dev clips git libavahi-client-dev libclips-dev \
-    libclipsmm-dev libgecode-dev libglibmm-2.4-dev libgtkmm-3.0-dev \
-    libmodbus-dev libmodbus-dev libmongoclient-dev libncurses5-dev \
-    libncursesw5-dev libprotobuf-dev libprotoc-dev libssl-dev libyaml-cpp-dev \
-    protobuf-compiler libmicrohttpd-dev rapidjson-dev
-```
-Again note that version 2.4 of glibmm is correct.
-
-##### freeopcua
-There is currently no package for freeopcua for Ubuntu, so you will need to build it yourself.
-
-First, install the dependencies of freeopcua:
-```
-$ sudo apt-get install libmbedtls-dev cmake
-```
-
-Then, clone the repository and build and install freeopcua:
-```
-$ git clone https://github.com/FreeOpcUa/freeopcua.git
-$ cd freeopcua
-$ mkdir -p build
-$ cd build
-$ cmake -DSSL_SUPPORT_MBEDTLS=OFF ..
-$ make
-$ sudo make install
-```
-
-Using `-DSSL_SUPPORT_MBEDTLS=OFF` fixes a bug on some systems (e.g., Ubuntu 16.04) with
-undefined references to function names related to encryption.
-
-### Downloading and Compiling the refbox
-
-To use the refbox it must be copied to your machine and then compiled.
-This assumes that you have all the prerequisites installed as described
-above.
-
-There are two principal ways to get the refbox: either as a release
-archive (tarball) or via git.
-
-#### Installing from tarball
-
-Download the latest version's tarball from
-<https://github.com/robocup-logistics/rcll-refbox/releases>. Then unpack it like
-the following and continue with the compilation instructions. Replace "0.6.0"
-with the version number of the latest release.
-```
-tar xf rcll-refbox-0.6.0.tar.bz2
-cd rcll-refbox-0.6.0
-```
 
 #### Installing from Git repository
 
@@ -160,17 +88,6 @@ more frequent updates.
 ```
 $ git clone https://github.com/robocup-logistics/rcll-refbox.git
 $ cd rcll-refbox
-```
-
-This will compile all included libraries, the
-refbox itself, the shell, and tools. Not that the GUI is currently
-developed in a separate branch and awaits merging. For now we suggest
-using the text shell.
-
-To later update your local copy and re-compile it do:
-```
-$ cd rcll-refbox
-$ git pull --ff-only
 ```
 
 #### Compiling the refbox
