@@ -1,6 +1,6 @@
 # RCLL Referee Box (refbox)
 
-The [Referee Box (refbox)](http://www.robocup-logistics.org/refbox)
+The Referee Box (refbox)
 controls, monitors, and evaluates the game. We have tried to make the
 refbox as autonomous as possible, ideally allowing it for an automated
 evaluation of the game. Textual and graphical user interfaces allow for
