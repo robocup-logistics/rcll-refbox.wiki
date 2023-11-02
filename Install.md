@@ -83,8 +83,7 @@ proceed with the compilation instructions.
 #### Installing from Git repository
 
 The recommended way is get the source code via Git to make later updates
-easier. Especially now that the refbox is still very new it might need
-more frequent updates.
+easier.
 ```
 $ git clone https://github.com/robocup-logistics/rcll-refbox.git
 $ cd rcll-refbox
