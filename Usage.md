@@ -85,17 +85,17 @@ controllers.
 ### Docker
 If you run the refbox from a container, run:
 
-    $ docker run --rm --net=host robocup-logistics/rcll-refbox
+    $ docker run --rm --net=host quay.io/robocup-logistics/rcll-refbox
 
 The `--net=host` is necessary as the refbox is supposed to communicate with the robots through its public IP address, with `--net=host` we use the host's network stack instead of creating a separate Docker bridge network.
 
 If you want to run a custom config, mount the config into the container with `-v`:
 
-    $ docker run --rm --net=host -v /absolute/path/to/config:/etc/rcll-refbox/config.yml robocup-logistics/rcll-refbox
+    $ docker run --rm --net=host -v /absolute/path/to/config:/etc/rcll-refbox/config.yml quay.io/robocup-logistics/rcll-refbox
 
 e.g.,
 
-    $ docker run --rm --net=host -v $(realpath ./config.yml):/etc/rcll-refbox/config.yml robocup-logistics/rcll-refbox
+    $ docker run --rm --net=host -v $(realpath ./config.yml):/etc/rcll-refbox/config.yml quay.io/robocup-logistics/rcll-refbox
 
 to use the local `./config.yml`.
 
@@ -116,6 +116,6 @@ connection to the refbox is lost.
 ### Docker
 To run the shell in a container, run:
 
-    $ docker run --rm --net=host -ti -e TERM robocup-logistics/rcll-refbox llsf-refbox-shell
+    $ docker run --rm --net=host -ti -e TERM quay.io/robocup-logistics/rcll-refbox llsf-refbox-shell
 
 The additional arguments `-ti` are necessary to run the shell in an interactive terminal. Additionally, `-e TERM` passes the `TERM` environment variable to the container. This is necessary to have the correct terminal colors in the shell.
