@@ -67,6 +67,7 @@ $ sudo dnf install 'dnf-command(copr)'
 $ sudo dnf copr enable thofmann/freeopcua
 $ sudo dnf copr enable thofmann/clips-6.31
 $ sudo dnf copr enable tavie/clips_protobuf
+$ sudo dnf copr enable tavie/mongo-cxx-driver
 $ sudo dnf install \
     avahi-devel  boost-devel  clips-devel  clipsmm-devel freeopcua-devel gcc-c++ \
     gecode-devel  git  glibmm24-devel  gtkmm30-devel libmodbus-devel \
@@ -85,7 +86,7 @@ proceed with the compilation instructions.
 The recommended way is get the source code via Git to make later updates
 easier.
 ```
-$ git clone https://github.com/robocup-logistics/rcll-refbox.git
+$ git clone  --recurse-submodules https://github.com/robocup-logistics/rcll-refbox.git
 $ cd rcll-refbox
 ```
 
