@@ -26,15 +26,18 @@ https://github.com/robocup-logistics/rcll-refbox/blob/e8d8b1c5f5de1af7b1c8abb373
 The refbox sends all relevant information out periodically with high frequency. Exact frequencies vary by message type, exact information [can be found here](https://github.com/robocup-logistics/rcll-refbox/blob/e8d8b1c5f5de1af7b1c8abb373807c84735f7cf7/src/games/rcll/globals.clp#L13-L27).
 
 Via the public channel it sends:
- - [Beacon Signals](https://github.com/robocup-logistics/rcll-refbox/blob/e8d8b1c5f5de1af7b1c8abb373807c84735f7cf7/src/msgs/BeaconSignal.proto) to indicate that the connection is alive
- - [Game State](https://github.com/robocup-logistics/rcll-refbox/blob/e8d8b1c5f5de1af7b1c8abb373807c84735f7cf7/src/msgs/GameState.proto) information, including the assignment between the team name and the team color, scores for each team and general information about game time, phase and state. 
- - [Robot Info](https://github.com/robocup-logistics/rcll-refbox/blob/e8d8b1c5f5de1af7b1c8abb373807c84735f7cf7/src/msgs/RobotInfo.proto) which is useful in order to get notified when a robot is put into maintenance. Note that pose information from robots is not published by the refbox.
- - [Order Info](https://github.com/robocup-logistics/rcll-refbox/blob/e8d8b1c5f5de1af7b1c8abb373807c84735f7cf7/src/msgs/OrderInfo.proto) containing all orders that are active (only sent in PRODUCTION phase).
+ - [Beacon Signals](https://github.com/robocup-logistics/rcll-protobuf-msgs/blob/main/BeaconSignal.proto) to indicate that the connection is alive
+ - [Game State](https://github.com/robocup-logistics/rcll-protobuf-msgs/blob/main/GameState.proto) information, including the assignment between the team name and the team color, scores for each team and general information about game time, phase and state. 
+ - [Robot Info](https://github.com/robocup-logistics/rcll-protobuf-msgs/blob/main/RobotInfo.proto) which is useful in order to get notified when a robot is put into maintenance. Note that pose information from robots is not published by the refbox.
+ - [Order Info](https://github.com/robocup-logistics/rcll-protobuf-msgs/blob/main/OrderInfo.proto) containing all orders that are active (only sent in PRODUCTION phase).
+ - [Version Info](https://github.com/robocup-logistics/rcll-protobuf-msgs/blob/main/VersionInfo.proto) contains information about the refbox and the started setup. Is only sent a few times whenever a new robot connects.
 
 Via the team channel it sends:
- - [Machine Info](https://github.com/robocup-logistics/rcll-refbox/blob/e8d8b1c5f5de1af7b1c8abb373807c84735f7cf7/src/msgs/MachineInfo.proto) for each machine in the own team. It provides the names, machine types, available ring colors (for ring stations) and (if exploration stage is over) the position of the machine (pose, zone, rotation). Other information defined in that message is not provided to the teams.
- - [Ring Info](https://github.com/robocup-logistics/rcll-refbox/blob/e8d8b1c5f5de1af7b1c8abb373807c84735f7cf7/src/msgs/RingInfo.proto) regarding the payments necessary for each ring color.
- - [Machine Report Info](https://github.com/robocup-logistics/rcll-refbox/blob/e8d8b1c5f5de1af7b1c8abb373807c84735f7cf7/src/msgs/MachineReport.proto) to provide feedback about reported machines during exploration.
+ - [Machine Info](https://github.com/robocup-logistics/rcll-protobuf-msgs/blob/main/MachineInfo.proto) for each machine in the own team. It provides the names, machine types, available ring colors (for ring stations) and (if exploration stage is over) the position of the machine (pose, zone, rotation). Other information defined in that message is not provided to the teams.
+ - [Ring Info](https://github.com/robocup-logistics/rcll-protobuf-msgs/blob/main/RingInfo.proto) regarding the payments necessary for each ring color.
+ - [Machine Report Info](https://github.com/robocup-logistics/rcll-protobuf-msgs/blob/main/MachineReport.proto) to provide feedback about reported machines during exploration.
+And for the Challenge Track:
+ - [Navigation Challenge Routes](https://github.com/robocup-logistics/rcll-protobuf-msgs/blob/main/NavigationChallenge.proto) 
 
 ### Messages sent to the refbox
 The refbox expects to receive:
