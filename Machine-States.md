@@ -12,7 +12,7 @@ As dispensing a base is a rather quick operation, the states PREPARED and PROCES
 ### Ring Station and Cap Station
 After being in state PREPARED, the ring/cap station will start the conveyor belt. Once a workpiece is sensed in the middle of the station, the state changes to PROCESSING.
 The machine operation is performed (mounting a ring/cap or retrieving a cap).
-Once the opereation is finished, the machine state changes to PROCESSED and the conveyor belt is started again to transport the workpiece to the output.
+Once the operation is finished, the machine state changes to PROCESSED and the conveyor belt is started again to transport the workpiece to the output.
 Upon reaching the output, the state changes to READY-AT-OUTPUT.
 Once the workpiece is picked up again, the state will go to WAIT-IDLE, followed by IDLE after 5 seconds.
 
