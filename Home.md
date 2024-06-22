@@ -3,12 +3,8 @@
 The Referee Box (refbox)
 controls, monitors, and evaluates the game. We have tried to make the
 refbox as autonomous as possible, ideally allowing it for an automated
-evaluation of the game. Textual and graphical user interfaces allow for
-human instruction and supervision. This is in particular required in
-unexpected situations (e.g. humans need to stop the game if a robot
-catches fire) or where perceptual input is not available (a puck is
-moved out of the are of a machine which is still waiting for more
-goods).
+evaluation of the game.A graphical user interface allows for
+human instruction and supervision.
 
 This page is used to host documentation for the refbox.
 
