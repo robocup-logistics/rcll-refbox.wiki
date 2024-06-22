@@ -1,5 +1,3 @@
-## Concepts and Terminology
-
 The refbox has certain concepts and terminology that we are going to
 explain first. Game Phase:: The phase describes what part of the game
 (as described in the rulebook) is currently active. There is one phase
