@@ -4,10 +4,7 @@ After successfully [[installing|Install]] and
 [[configuring|Configuration]] the refbox you are ready
 to run it. The refbox is split into a core program, which is the actual
 refbox and game controller, and a user interface to interact with the
-human referee. This controller can be either the graphical user
-interface (GUI) or the textual shell. At the moment the GUI is still
-work in progress, therefore we will explain how to use the textual shell
-with the refbox. The refbox implements the
+human referee. The refbox implements the
 [rules and regulations](https://github.com/robocup-logistics/rcll-rulebook).
 
 ## Concepts and Terminology
