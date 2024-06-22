@@ -71,14 +71,14 @@ order is activated and from then on published.
 
 ## Starting the refbox
 
-Firts you need to start the refbox. To do so go to the base directory of
+First you need to start the refbox. To do so go to the base directory of
 the rcll-refbox build. Then execute the refbox. It will print two lines
 indicating that the refbox environment is being created.
-
-    $ bin/rcll-refbox
-    16:05:19.129533 RefBox: Creating CLIPS environment
-    16:05:19.137786 C: Loading refbox main file 'refbox'
-
+```bash
+    $ bin/./refbox
+    16:42:37.674050 RefBox: Creating CLIPS environment
+    16:42:37.674437 RefBox:  refbox
+```
 The refbox is now waiting for the start signal from one of the
 controllers.
 
@@ -91,31 +91,14 @@ The `--net=host` is necessary as the refbox is supposed to communicate with the 
 
 If you want to run a custom config, mount the config into the container with `-v`:
 
-    $ docker run --rm --net=host -v /absolute/path/to/config:/etc/rcll-refbox/config.yml quay.io/robocup-logistics/rcll-refbox
+    $ docker run --rm --net=host -v /absolute/path/to/config:/etc/refbox/config.yml quay.io/robocup-logistics/rcll-refbox
 
 e.g.,
 
-    $ docker run --rm --net=host -v $(realpath ./config.yml):/etc/rcll-refbox/config.yml quay.io/robocup-logistics/rcll-refbox
+    $ docker run --rm --net=host -v $(realpath ./config.yml):/etc/refbox/config.yml quay.io/robocup-logistics/rcll-refbox
 
 to use the local `./config.yml`.
 
 ## Using the Web Frontend
 
 The refbox can be controlled via a [web-based frontend](https://github.com/robocup-logistics/rcll-refbox-frontend).
-
-## Using the shell
-
-The shell is deprecated in favor of the web-based frontend.
-The shell is started with the command `bin/rcll-refbox-shell`. You can
-quit in the main screen (when no menu is open) typing 'q'. Note that
-quitting the shell will **not** end the refbox itself. After startup
-the shell will automatically connect to the configured refbox host and
-port. The shell will try to reconnect automatically whenever the
-connection to the refbox is lost.
-
-### Docker
-To run the shell in a container, run:
-
-    $ docker run --rm --net=host -ti -e TERM quay.io/robocup-logistics/rcll-refbox llsf-refbox-shell
-
-The additional arguments `-ti` are necessary to run the shell in an interactive terminal. Additionally, `-e TERM` passes the `TERM` environment variable to the container. This is necessary to have the correct terminal colors in the shell.
