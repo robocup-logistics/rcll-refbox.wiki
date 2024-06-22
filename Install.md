@@ -51,52 +51,33 @@ requirements.
   For automated and complete logging of log messages and network traffic to a
   database (optional).
 
-
-Further you need GCC 4.6 or higher to support the necessary C++ features
-of the [C++11](http://en.wikipedia.org/wiki/C++11) standard.
-
 #### Installing the Prerequisites on Fedora
-
-Fedora has all necessary prerequisites available in their package
-repository. Some of them are maintained by the refbox authors, so
-compatibility for Fedora is optimal. You can easily install all
-prerequisites using the following commands:
-
-```
-$ sudo dnf install 'dnf-command(copr)'
-$ sudo dnf copr enable thofmann/freeopcua
-$ sudo dnf copr enable thofmann/clips-6.31
-$ sudo dnf copr enable tavie/clips_protobuf
-$ sudo dnf copr enable tavie/mongo-cxx-driver
-$ sudo dnf install \
-    avahi-devel  boost-devel  clips-devel  clipsmm-devel freeopcua-devel gcc-c++ \
-    gecode-devel  git  glibmm24-devel  gtkmm30-devel libmodbus-devel \
-    mongodb-devel ncurses-devel  openssh-clients openssl-devel \
-    protobuf-compiler protobuf-devel which yaml-cpp-devel protobuf_comm-devel \
-    libmicrohttpd-devel rapidjson-devel
-
-```
-
-All the packages are
-required. It is correct that glibmm is of version 2.4. Afterwards
-proceed with the compilation instructions.
+To get a list of all requirements, check out the build instructions in the [Dockerfile](https://github.com/robocup-logistics/rcll-refbox/blob/master/Dockerfile).
 
 #### Installing from Git repository
 
 The recommended way is get the source code via Git to make later updates
 easier.
-```
-$ git clone  --recurse-submodules https://github.com/robocup-logistics/rcll-refbox.git
-$ cd rcll-refbox
+```bash
+git clone  --recurse-submodules https://github.com/robocup-logistics/rcll-refbox.git
+cd rcll-refbox
 ```
 
 #### Compiling the refbox
 
-To compile change to the base directory of the refbox, e.g. `rcll-refbox-0.5.0`  for tarball
-installations or just `rcll-refbox` for git clones. Then just type:
+The refbox uses cmake as build system. To locally build the refbox just run:
+```bash
+cmake -S . -B build
+cmake --build build
 ```
-$ make
+
+The refbox also supports a system-wide installation:
+```bash
+cmake -S . -B build -DCONFDIR=/etc/refbox -DSHAREDIR=/usr/local/share/refbox 
+cmake --build build -- -j
+sudo cmake --install build
 ```
+
 
 ### Configuring the refbox
 
