@@ -8,6 +8,8 @@ human instruction and supervision.
 
 This page is used to host documentation for the refbox.
 
+The easiest way to set up the refbox is the [rcll-get-started](https://github.com/robocup-logistics/rcll-get-started) repository, which offers a full containerized setup and functions to manage the refbox and other tools of the RCLL. 
+
 * [[Installation|Install]]: How to install the refbox on Fedora or Ubuntu.
 * [[Configuration|Configuration]]: Configuration options of the refbox.
 * [[Usage Instructions|Usage]]: How to run and use the refbox.
