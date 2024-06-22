@@ -5,11 +5,9 @@ a problem on your end. Consider reading the short article [How to Report
 Bugs Effectively](http://www.chiark.greenend.org.uk/~sgtatham/bugs.html)
 to avoid common mistakes when reporting problems.
 
-If you are uncertain if you have found a problem, use the mailing list
-mentioned below to discuss the issue and see if others had the problem
-before or knows otherwise how to solve the issue. Make sure you have
-followed the [[installation guide|Install]] precisely,
-in particular regarding the prerequisites.
+If you are uncertain if you have found a problem,
+reach out to the Technical Committee of the RCLL to discuss the issue
+and see if others had the problem before or knows otherwise how to solve the issue.
 
 Then check the
 [open refbox tickets](https://github.com/robocup-logistics/rcll-refbox/issues)
