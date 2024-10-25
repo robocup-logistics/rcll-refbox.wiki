@@ -90,7 +90,16 @@ typedef struct {
 
 The following fields are contained:
 - **protocol version**: The version of the protocol. The current protocol version is **2**
-- **cipher:** Indicates the cipher suite that is used. The following values can be used: <table> TODO </table>
+- **cipher:** Indicates the cipher suite that is used. The following values can be used: 
+
+| Cypher | Byte |
+| --- | --- |
+| NONE | 0x00 |
+| ES_128_ECB | 0x01 |
+| AES_128_CBC | 0x02 |
+| AES_256_ECB | 0x03 |
+| AES_256_CBC | 0x04 |
+
 - **reserved:** Currently unused for future extensions. Bytes must be set to 0.
 - **payload size:** Size in bytes of the following payload. This does include the message header and the serialized protobuf message. It does not include an encryption IV header (if required by cipher). The payload size must be encoded in network byte order (big-endian). </p>
 The fields must be contained in the given sizes and order but do not need to be implemented as a C++ struct. 
