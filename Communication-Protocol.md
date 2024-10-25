@@ -92,13 +92,13 @@ The following fields are contained:
 - **protocol version**: The version of the protocol. The current protocol version is **2**
 - **cipher:** Indicates the cipher suite that is used. The following values can be used: 
 
-| Cypher | Byte |
-| --- | --- |
-| NONE | 0x00 |
-| AES_128_ECB | 0x01 |
-| AES_128_CBC | 0x02 |
-| AES_256_ECB | 0x03 |
-| AES_256_CBC | 0x04 |
+| Cypher | Byte | initialization vector size / Bytes |
+| --- | --- | --- |
+| NONE | 0x00 | 0 |
+| AES_128_ECB | 0x01 | 0 |
+| AES_128_CBC | 0x02 | 16 |
+| AES_256_ECB | 0x03 | 0 |
+| AES_256_CBC | 0x04 | 16 |
 
 - **reserved:** Currently unused for future extensions. Bytes must be set to 0.
 - **payload size:** Size in bytes of the following payload. This does include the message header and the serialized protobuf message. It does not include an encryption IV header (if required by cipher). The payload size must be encoded in network byte order (big-endian). </p>
