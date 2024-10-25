@@ -95,7 +95,7 @@ The following fields are contained:
 | Cypher | Byte |
 | --- | --- |
 | NONE | 0x00 |
-| ES_128_ECB | 0x01 |
+| AES_128_ECB | 0x01 |
 | AES_128_CBC | 0x02 |
 | AES_256_ECB | 0x03 |
 | AES_256_CBC | 0x04 |
