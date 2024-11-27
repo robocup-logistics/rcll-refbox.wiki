@@ -27,7 +27,7 @@ Via the public channel it sends:
  - [Version Info](https://github.com/robocup-logistics/rcll-protobuf-msgs/blob/main/VersionInfo.proto) contains information about the refbox and the started setup. Is only sent a few times whenever a new robot connects.
 
 Via the team channel it sends:
- - [Machine Info](https://github.com/robocup-logistics/rcll-protobuf-msgs/blob/main/MachineInfo.proto) for each machine in the own team. It provides the names, machine types, available ring colors (for ring stations) and (if exploration stage is over) the position of the machine (pose, zone, rotation). Other information defined in that message is not provided to the teams.
+ - [Machine Info](https://github.com/robocup-logistics/rcll-protobuf-msgs/blob/main/MachineInfo.proto) for each machine in the own team. It provides the names, machine types, machine state, available ring colors (for ring stations) and (if exploration stage is over) the position of the machine (pose, zone, rotation). Other information defined in that message is not provided to the teams.
  - [Ring Info](https://github.com/robocup-logistics/rcll-protobuf-msgs/blob/main/RingInfo.proto) regarding the payments necessary for each ring color.
  - [Machine Report Info](https://github.com/robocup-logistics/rcll-protobuf-msgs/blob/main/MachineReport.proto) to provide feedback about reported machines during exploration.
 
