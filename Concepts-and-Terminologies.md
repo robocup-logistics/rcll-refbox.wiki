@@ -15,6 +15,36 @@ and one phase only active at any one time. The possible phases are:
     to the POST\_GAME phase.
   - **POST\_GAME**: The game has ended.
 
+### Machine Names
+
+In order to refer to the different machines of each teams, each machine has a unique name.
+The name starts with a prefix indicating the belonging team (cyan or magenta) and is followed by an abbreviation of the machine name.
+
+The names of each machine are as follows:
+ - Team Magenta
+   - M-BS
+   - M-CS1
+   - M-CS2
+   - M-RS1
+   - M-RS2
+   - M-DS
+   - M-SS
+ - Team Cyan
+   - C-BS
+   - C-CS1
+   - C-CS2
+   - C-RS1
+   - C-RS2
+   - C-DS
+   - C-SS
+
+The abbreviations are:
+ - BS: Base Station
+ - CS: Cap Station
+ - RS: Ring Station
+ - DS: Delivery Station
+ - SS: Storage Station
+
 ### Game State
 The state describes whether the game is currently waiting
 to be started, active and running, or paused. There is one state and one
